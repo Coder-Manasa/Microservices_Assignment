@@ -568,60 +568,59 @@
   }
 }
 
-/* EventFlow Microservices Console (scoped .ms-* theme) */
+/* EventFlow Microservices Console (Stitch Warm Obsidian Design System) */
 .ms-canvas {
-  background-color: #060b14;
-  background-image:
-    radial-gradient(ellipse 60% 45% at 12% 0%, rgba(37, 99, 235, 0.14) 0%, transparent 70%),
-    radial-gradient(ellipse 50% 45% at 88% 12%, rgba(16, 185, 129, 0.11) 0%, transparent 70%),
-    radial-gradient(rgba(148, 163, 184, 0.08) 1px, transparent 1px);
-  background-size: 100% 100%, 100% 100%, 24px 24px;
-  color: #e2e8f0;
+  background-color: #131312;
+  color: #E5E2E0;
+  font-family: "Instrument Sans", system-ui, sans-serif;
+}
+
+.ms-font-headline {
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+}
+
+.ms-font-mono {
+  font-family: "Red Hat Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 .ms-surface {
-  background: linear-gradient(180deg, rgba(15, 23, 42, 0.88) 0%, rgba(10, 16, 29, 0.92) 100%);
-  border: 1px solid rgba(51, 65, 85, 0.65);
-  box-shadow: 0 12px 32px -18px rgba(0, 0, 0, 0.75);
+  background-color: #1C1C1A;
+  border: 1px solid #534434;
+}
+
+.ms-surface-card {
+  background-color: #20201E;
+  border: 1px solid #534434;
+}
+
+.ms-surface-high {
+  background-color: #2A2A29;
+  border: 1px solid #534434;
 }
 
 .ms-metric-card {
   position: relative;
-  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), background-color 180ms ease;
+  transition: background-color 120ms ease-out;
 }
 
 .ms-metric-card:hover {
-  background-color: rgba(30, 41, 59, 0.35);
-}
-
-.ms-flow-ambient {
-  stroke-dasharray: 5 7;
-  animation: msFlowDash 2.6s linear infinite;
-}
-
-@keyframes msFlowDash {
-  to {
-    stroke-dashoffset: -24;
-  }
+  background-color: #20201E;
 }
 
 .ms-view-enter {
-  animation: viewEnter 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: viewEnter 200ms cubic-bezier(0.2, 0, 0, 1) both;
 }
 
 .ms-btn-primary {
-  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
-  box-shadow: 0 6px 18px -6px rgba(37, 99, 235, 0.55);
-  transition: transform 150ms ease, filter 150ms ease, box-shadow 150ms ease;
+  background-color: #F59E0B;
+  color: #472A00;
+  transition: background-color 120ms ease-out, transform 120ms ease-out;
 }
 
 .ms-btn-primary:hover:not(:disabled) {
-  filter: brightness(1.08);
-  transform: translateY(-1px);
-  box-shadow: 0 10px 24px -6px rgba(37, 99, 235, 0.65);
+  background-color: #FFC174;
 }
 
 .ms-btn-primary:active:not(:disabled) {
   transform: translateY(0);
 }
-
