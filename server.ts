@@ -22,8 +22,8 @@ const configuredOrigins = (process.env.ALLOWED_ORIGINS ?? '')
 
 function isAllowedOrigin(origin: string): boolean {
   const normalized = origin.replace(/\/+$/, '');
-  if (configuredOrigins.length > 0) {
-    return configuredOrigins.includes(normalized);
+  if (configuredOrigins.includes(normalized)) {
+    return true;
   }
   return (
     /^https:\/\/[a-z0-9-]+(\.[a-z0-9-]+)*\.vercel\.app$/i.test(normalized) ||
@@ -36,7 +36,7 @@ app.use('/api', (req: Request, res: Response, next) => {
   if (typeof origin === 'string' && isAllowedOrigin(origin)) {
     res.setHeader('Access-Control-Allow-Origin', origin);
     res.setHeader('Vary', 'Origin');
-    res.setHeader('Access-Control-Allow-Methods', 'GET,POST,OPTIONS');
+    res.setHeader('Access-Control-Allow-Methods', 'GET,POST,DELETE,OPTIONS');
     res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
   }
   if (req.method === 'OPTIONS') {

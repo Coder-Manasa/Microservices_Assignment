@@ -1,0 +1,5 @@
+FROM nats:2.10-alpine
+
+EXPOSE 4222 8222
+
+CMD ["sh", "-c", "exec nats-server --jetstream --store_dir=/data -p 4222 -m 8222 --user=${NATS_USER:-app} --pass=${NATS_PASSWORD:-change-me-in-render}"]

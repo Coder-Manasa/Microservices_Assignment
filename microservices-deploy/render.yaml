@@ -1,0 +1,103 @@
+envVarGroups:
+  - name: microservices-nats-auth
+    envVars:
+      - key: NATS_USER
+        value: app
+      - key: NATS_PASSWORD
+        generateValue: true
+
+databases:
+  - name: microservices-users-db
+    databaseName: users_db
+    user: users_app
+    plan: free
+  - name: microservices-notifications-db
+    databaseName: notifications_db
+    user: notifications_app
+    plan: free
+
+services:
+  # NATS JetStream message broker (private network only)
+  # Note: Render Private Services require a paid instance plan (e.g. starter).
+  # Free alternative: create a free NATS server on Synadia Cloud and set NATS_URL/USER/PASSWORD directly.
+  - type: pserv
+    name: nats-broker
+    runtime: docker
+    dockerfilePath: ./Dockerfile.nats
+    plan: starter
+    envVars:
+      - fromGroup: microservices-nats-auth
+
+  # User Service (Fastify + Prisma + PostgreSQL + NATS publisher)
+  - type: web
+    name: microservices-user-service
+    runtime: node
+    plan: free
+    rootDir: services/user-service
+    buildCommand: npm install --include=dev && npx prisma generate && npm run build
+    preDeployCommand: npx prisma migrate deploy
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "22"
+      - key: USER_SERVICE_PORT
+        value: "3001"
+      - key: USER_DATABASE_URL
+        fromDatabase:
+          name: microservices-users-db
+          property: connectionString
+      - key: NATS_URL
+        value: nats://nats-broker:4222
+      - fromGroup: microservices-nats-auth
+      - key: JWT_SECRET
+        generateValue: true
+
+  # Notification Service (Fastify + Prisma + PostgreSQL + NATS subscriber)
+  - type: web
+    name: microservices-notification-service
+    runtime: node
+    plan: free
+    rootDir: services/notification-service
+    buildCommand: npm install --include=dev && npx prisma generate && npm run build
+    preDeployCommand: npx prisma migrate deploy
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "22"
+      - key: NOTIFICATION_SERVICE_PORT
+        value: "3002"
+      - key: NOTIFICATION_DATABASE_URL
+        fromDatabase:
+          name: microservices-notifications-db
+          property: connectionString
+      - key: NATS_URL
+        value: nats://nats-broker:4222
+      - fromGroup: microservices-nats-auth
+
+  # API Gateway (Public Fastify HTTP proxy with CORS enabled for Vercel)
+  - type: web
+    name: microservices-api-gateway
+    runtime: node
+    plan: free
+    rootDir: services/api-gateway
+    buildCommand: npm install --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "22"
+      - key: USER_SERVICE_URL
+        fromService:
+          type: web
+          name: microservices-user-service
+          envVarKey: RENDER_EXTERNAL_URL
+      - key: ALLOWED_ORIGINS
+        sync: false

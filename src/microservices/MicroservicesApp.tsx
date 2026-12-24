@@ -17,6 +17,7 @@ import { DatabaseView } from './DatabaseView';
 import { EventsView } from './EventsView';
 import { PlaygroundView } from './PlaygroundView';
 import { ServicesView } from './ServicesView';
+import { API_BASE_URL, apiUrl } from '../lib/api';
 import { msApi } from './api';
 import type { MsFlowPulse, MsSnapshot, MsView } from './types';
 
@@ -60,27 +61,51 @@ export function MicroservicesApp({ onOpenAutoCompanion }: Props) {
     message: string;
   } | null>(null);
 
+  const [retrying, setRetrying] = useState(false);
+
+  const loadSnapshot = async (showSpinner = false) => {
+    if (showSpinner) setRetrying(true);
+    try {
+      const res = await msApi.getState();
+      if (res.ok && res.data && res.isJson) {
+        setSnapshot(res.data);
+        setLoadError(null);
+      } else if (!res.isJson) {
+        setLoadError(
+          API_BASE_URL
+            ? `Backend at ${API_BASE_URL} returned a non-JSON response (HTTP ${res.status}). Render may still be deploying or waking up—wait a few seconds and retry.`
+            : 'API endpoint returned HTML instead of JSON. If deployed on Vercel, set VITE_API_BASE_URL to your Render backend URL and redeploy.'
+        );
+      } else {
+        setLoadError(`Could not load microservices state (HTTP ${res.status}).`);
+      }
+    } catch {
+      setLoadError(
+        API_BASE_URL
+          ? `Could not reach backend at ${API_BASE_URL}. Render may be waking up or blocking CORS—please retry in a few seconds.`
+          : 'Server unreachable. If deployed on Vercel, set VITE_API_BASE_URL to your Render backend URL and redeploy.'
+      );
+    } finally {
+      if (showSpinner) setRetrying(false);
+    }
+  };
+
   useEffect(() => {
     let active = true;
-    msApi
-      .getState()
-      .then((res) => {
-        if (!active) return;
-        if (res.ok && res.data) {
-          setSnapshot(res.data);
-        } else {
-          setLoadError('Could not load microservices state.');
-        }
-      })
-      .catch(() => {
-        if (active) setLoadError('Server unreachable. Refresh to retry.');
-      });
+    const init = async () => {
+      if (!active) return;
+      await loadSnapshot(false);
+    };
+    init();
 
-    const source = new EventSource('/api/ms/events/stream');
+    const source = new EventSource(apiUrl('/api/ms/events/stream'));
     source.addEventListener('state', (evt) => {
       try {
         const next = JSON.parse((evt as MessageEvent).data) as MsSnapshot;
-        setSnapshot(next);
+        if (active) {
+          setSnapshot(next);
+          setLoadError(null);
+        }
       } catch {
         // Ignore malformed SSE frame
       }
@@ -286,8 +311,17 @@ export function MicroservicesApp({ onOpenAutoCompanion }: Props) {
 
         <main className="flex-1 px-4 lg:px-8 py-7 max-w-[1320px] w-full mx-auto">
           {loadError ? (
-            <div className="p-6 border border-red-900/60 bg-red-950/30 rounded-xl text-sm text-red-200">
-              {loadError}
+            <div className="p-6 border border-red-900/60 bg-red-950/30 rounded-xl text-sm text-red-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <p className="leading-relaxed">{loadError}</p>
+              <button
+                type="button"
+                disabled={retrying}
+                onClick={() => loadSnapshot(true)}
+                className="inline-flex items-center justify-center gap-2 px-4 py-2 text-xs font-semibold text-white bg-red-600 hover:bg-red-500 disabled:opacity-60 rounded-lg whitespace-nowrap shrink-0 cursor-pointer"
+              >
+                <RotateCcw className={`w-3.5 h-3.5 ${retrying ? 'animate-spin' : ''}`} />
+                {retrying ? 'Retrying...' : 'Retry'}
+              </button>
             </div>
           ) : !snapshot ? (
             <div className="space-y-5">

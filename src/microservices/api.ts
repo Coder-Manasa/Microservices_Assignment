@@ -1,3 +1,4 @@
+import { apiUrl } from '../lib/api';
 import type { MsPublicUser, MsSnapshot } from './types';
 
 export interface ApiResult<T = unknown> {
@@ -5,23 +6,30 @@ export interface ApiResult<T = unknown> {
   latencyMs: number;
   data: T;
   ok: boolean;
+  isJson: boolean;
 }
 
 async function timedFetch<T>(url: string, init?: RequestInit): Promise<ApiResult<T>> {
   const started = performance.now();
-  const res = await fetch(url, init);
+  const res = await fetch(apiUrl(url), init);
   const latencyMs = Math.max(1, Math.round(performance.now() - started));
+  const rawText = await res.text().catch(() => '');
   let data: unknown = null;
-  try {
-    data = await res.json();
-  } catch {
-    data = { raw: await res.text().catch(() => '') };
+  let isJson = false;
+  if (rawText) {
+    try {
+      data = JSON.parse(rawText);
+      isJson = true;
+    } catch {
+      data = { raw: rawText.slice(0, 240) };
+    }
   }
   return {
     status: res.status,
     latencyMs,
     data: data as T,
-    ok: res.ok,
+    ok: res.ok && isJson,
+    isJson,
   };
 }
 
