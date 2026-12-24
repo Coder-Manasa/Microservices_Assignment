@@ -5,7 +5,7 @@ A full-stack workspace hosting **two integrated applications** inside one React 
 1. **EventFlow** *(default view at `/`)* — An interactive, real-time observability console and API playground built for the event-driven microservices architecture in [`Coder-Manasa/microservices-assignment`](https://github.com/Coder-Manasa/microservices-assignment).
 2. **AutoCompanion** *(accessible anytime via **Switch to AutoCompanion** in the sidebar)* — An AI-powered trip planner, vehicle document vault, service tracker, offline route optimizer, and compliance assistant backed by Firebase Auth, Cloud Firestore, and Gemini.
 
-**App Preview URL:** [Open Live Workspace](https://ais-pre-b6cl2xvc26bywg5w3izoj7-28902200353.asia-northeast1.run.app) · **AutoCompanion Standalone Demo:** [autocompanion-ai-based-trip-planner.vercel.app](https://autocompanion-ai-based-trip-planner.vercel.app/)
+**Live EventFlow Deployment (Render):** [https://microservices-assignment.onrender.com](https://microservices-assignment.onrender.com) · **AutoCompanion Standalone Demo:** [autocompanion-ai-based-trip-planner.vercel.app](https://autocompanion-ai-based-trip-planner.vercel.app/)
 
 ---
 
