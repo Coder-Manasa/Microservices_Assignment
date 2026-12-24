@@ -611,6 +611,17 @@
   animation: viewEnter 200ms cubic-bezier(0.2, 0, 0, 1) both;
 }
 
+.edge-dash-animated {
+  stroke-dasharray: 6 6;
+  animation: msEdgeDash 1.6s linear infinite;
+}
+
+@keyframes msEdgeDash {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
 .ms-btn-primary {
   background-color: #F59E0B;
   color: #472A00;

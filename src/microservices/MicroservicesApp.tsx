@@ -987,7 +987,14 @@ export function MicroservicesApp() {
                 </>
               )}
 
-              {view === 'services' && <ServicesView snapshot={snapshot} onSnapshot={setSnapshot} />}
+              {view === 'services' && (
+                <ServicesView
+                  snapshot={snapshot}
+                  onSnapshot={setSnapshot}
+                  onNavigate={setView}
+                  activePulse={activePulse}
+                />
+              )}
               {view === 'database' && (
                 <DatabaseView
                   snapshot={snapshot}
