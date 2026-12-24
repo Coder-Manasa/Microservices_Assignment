@@ -1,11 +1,11 @@
 # EventFlow & AutoCompanion
 
-A full-stack workspace hosting **two integrated applications** inside one React + Express TypeScript project:
+**Live Demo:** [https://microservices-assignment.vercel.app/](https://microservices-assignment.vercel.app/) · **Backend API (Render):** [https://microservices-assignment.onrender.com](https://microservices-assignment.onrender.com)
 
-1. **EventFlow** *(default view at `/`)* — An interactive, real-time observability console and API playground built for the event-driven microservices architecture in [`Coder-Manasa/microservices-assignment`](https://github.com/Coder-Manasa/microservices-assignment).
-2. **AutoCompanion** *(accessible anytime via **Switch to AutoCompanion** in the sidebar)* — An AI-powered trip planner, vehicle document vault, service tracker, offline route optimizer, and compliance assistant backed by Firebase Auth, Cloud Firestore, and Gemini.
+A full-stack project featuring **EventFlow** (the active standalone app) alongside the **AutoCompanion** modules inside one React + Express TypeScript repository:
 
-**Live EventFlow Deployment (Render):** [https://microservices-assignment.onrender.com](https://microservices-assignment.onrender.com) · **AutoCompanion Standalone Demo:** [autocompanion-ai-based-trip-planner.vercel.app](https://autocompanion-ai-based-trip-planner.vercel.app/)
+1. **EventFlow** — An interactive, real-time observability console and API playground built for the event-driven microservices architecture in [`Coder-Manasa/microservices-assignment`](https://github.com/Coder-Manasa/microservices-assignment).
+2. **AutoCompanion** *(included in the repository; [standalone demo](https://autocompanion-ai-based-trip-planner.vercel.app/))* — An AI-powered trip planner, vehicle document vault, service tracker, offline route optimizer, and compliance assistant backed by Firebase Auth, Cloud Firestore, and Gemini.
 
 ---
 
