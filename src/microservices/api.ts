@@ -1,5 +1,5 @@
 import { apiUrl } from '../lib/api';
-import type { MsPublicUser, MsSnapshot } from './types';
+import type { MsEvent, MsEventSubject, MsPublicUser, MsSnapshot } from './types';
 
 export interface ApiResult<T = unknown> {
   status: number;
@@ -56,6 +56,16 @@ export const msApi = {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ service, up }),
+    }),
+  publishEvent: (payload: {
+    subject: MsEventSubject;
+    payload: Record<string, unknown>;
+    replayedFromId?: string;
+  }) =>
+    timedFetch<{ event: MsEvent; snapshot: MsSnapshot }>('/api/ms/events/publish', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
     }),
   resetAll: () => timedFetch<MsSnapshot>('/api/ms/reset', { method: 'POST' }),
 };

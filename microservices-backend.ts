@@ -29,14 +29,16 @@ export interface MsNotification {
   createdAt: string;
 }
 
+export type MsEventSubject = 'user.created' | 'notification.dispatched' | 'user.deleted';
+
 export interface MsEvent {
   id: string;
-  subject: 'user.created';
-  payload: {
-    id: string;
-    name: string;
-    email: string;
-  };
+  seq?: number;
+  subject: MsEventSubject;
+  producer?: string;
+  consumer?: string;
+  replayedFromId?: string;
+  payload: Record<string, unknown>;
   status: 'delivered' | 'queued' | 'failed';
   latencyMs: number | null;
   publishedAt: string;
@@ -278,40 +280,71 @@ export function mountMicroservicesRoutes(app: Express): void {
 
     const startMs = Date.now();
     const processedAt = new Date().toISOString();
-    const elapsed = Math.max(12, new Date(processedAt).getTime() - new Date(evt.publishedAt).getTime());
+    const elapsed = Math.max(
+      12,
+      new Date(processedAt).getTime() - new Date(evt.publishedAt).getTime()
+    );
 
-    const notif: MsNotification = {
-      id: crypto.randomUUID(),
-      userId: evt.payload.id,
-      type: 'USER_CREATED',
-      message: `Welcome ${evt.payload.name}! Your account has been created successfully.`,
-      createdAt: processedAt,
-    };
+    const payloadName =
+      typeof evt.payload.name === 'string' && evt.payload.name.trim()
+        ? evt.payload.name.trim()
+        : 'User';
+    const payloadUserId =
+      typeof evt.payload.id === 'string' && evt.payload.id.trim()
+        ? evt.payload.id.trim()
+        : typeof evt.payload.userId === 'string' && evt.payload.userId.trim()
+          ? evt.payload.userId.trim()
+          : crypto.randomUUID();
 
-    store.notifications = [notif, ...store.notifications].slice(0, 200);
-    evt.status = 'delivered';
-    evt.processedAt = processedAt;
-    evt.latencyMs = elapsed;
-    persistStore(store);
+    if (evt.subject === 'user.created') {
+      const notif: MsNotification = {
+        id: crypto.randomUUID(),
+        userId: payloadUserId,
+        type: 'USER_CREATED',
+        message: `Welcome ${payloadName}! Your account has been created successfully.`,
+        createdAt: processedAt,
+      };
 
-    broadcast('flow', {
-      phase: 'notification_saved',
-      eventId: evt.id,
-      userId: evt.payload.id,
-      name: evt.payload.name,
-      notificationId: notif.id,
-      latencyMs: Date.now() - startMs,
-    });
+      store.notifications = [notif, ...store.notifications].slice(0, 200);
+      evt.status = 'delivered';
+      evt.processedAt = processedAt;
+      evt.latencyMs = elapsed;
+      persistStore(store);
 
-    addTrace({
-      method: 'SUB',
-      path: 'user.created',
-      service: 'notification-service',
-      statusCode: 200,
-      latencyMs: elapsed,
-      summary: `Saved USER_CREATED notification for ${evt.payload.name}`,
-      responseBody: notif,
-    });
+      broadcast('flow', {
+        phase: 'notification_saved',
+        eventId: evt.id,
+        userId: payloadUserId,
+        name: payloadName,
+        notificationId: notif.id,
+        latencyMs: Date.now() - startMs,
+      });
+
+      addTrace({
+        method: 'SUB',
+        path: evt.subject,
+        service: 'notification-service',
+        statusCode: 200,
+        latencyMs: elapsed,
+        summary: `Saved USER_CREATED notification for ${payloadName}`,
+        responseBody: notif,
+      });
+    } else {
+      evt.status = 'delivered';
+      evt.processedAt = processedAt;
+      evt.latencyMs = elapsed;
+      persistStore(store);
+
+      addTrace({
+        method: 'SUB',
+        path: evt.subject,
+        service: 'nats-broker',
+        statusCode: 200,
+        latencyMs: elapsed,
+        summary: `Delivered ${evt.subject} (${evt.id})`,
+        responseBody: evt.payload,
+      });
+    }
 
     broadcast('state', getSnapshot());
   };
@@ -707,6 +740,86 @@ export function mountMicroservicesRoutes(app: Express): void {
       return;
     }
     res.status(400).json({ error: 'Invalid service or state.' });
+  });
+
+  // Publish custom or replayed JetStream event
+  app.post('/api/ms/events/publish', (req: Request, res: Response) => {
+    const { subject, payload, replayedFromId } = req.body ?? {};
+    const validSubjects: MsEventSubject[] = [
+      'user.created',
+      'notification.dispatched',
+      'user.deleted',
+    ];
+    if (!validSubjects.includes(subject)) {
+      res.status(400).json({ error: 'Invalid subject.' });
+      return;
+    }
+    if (!payload || typeof payload !== 'object' || Array.isArray(payload)) {
+      res.status(400).json({ error: 'Payload must be a JSON object.' });
+      return;
+    }
+
+    const nextSeq =
+      store.events.reduce((max, e, i) => Math.max(max, e.seq ?? store.events.length - i), 0) + 1;
+    const nowIso = new Date().toISOString();
+    const typedSubject = subject as MsEventSubject;
+    const producer =
+      typedSubject === 'notification.dispatched' ? 'notification-service' : 'user-service';
+    const consumer =
+      typedSubject === 'user.created'
+        ? 'notification-service'
+        : typedSubject === 'notification.dispatched'
+          ? 'audit-log'
+          : 'notification-service';
+
+    const eventRecord: MsEvent = {
+      id: `evt_${crypto.randomUUID().slice(0, 8)}`,
+      seq: nextSeq,
+      subject: typedSubject,
+      producer,
+      consumer,
+      ...(typeof replayedFromId === 'string' && replayedFromId.trim()
+        ? { replayedFromId: replayedFromId.trim().slice(0, 64) }
+        : {}),
+      payload: payload as Record<string, unknown>,
+      status: faults.nats ? 'queued' : 'failed',
+      latencyMs: null,
+      publishedAt: nowIso,
+      processedAt: null,
+      error: faults.nats ? undefined : 'NATS broker unavailable at publish time',
+    };
+
+    store.events = [eventRecord, ...store.events].slice(0, 120);
+    persistStore(store);
+
+    addTrace({
+      method: replayedFromId ? 'RPL' : 'PUB',
+      path: typedSubject,
+      service: 'nats-broker',
+      statusCode: faults.nats ? 200 : 503,
+      latencyMs: 4,
+      summary: `${replayedFromId ? 'Replayed' : 'Published'} ${typedSubject} (seq #${nextSeq})`,
+      responseBody: eventRecord.payload,
+    });
+
+    if (faults.nats) {
+      broadcast('flow', {
+        phase: 'published_nats',
+        eventId: eventRecord.id,
+        name: String((payload as Record<string, unknown>).name ?? typedSubject),
+      });
+      if (typedSubject === 'user.created') {
+        natsBus.emit('user.created', eventRecord);
+      } else {
+        setTimeout(() => processQueuedEvent(eventRecord.id), 220);
+      }
+    }
+
+    broadcast('state', getSnapshot());
+    res.status(faults.nats ? 201 : 503).json({
+      event: eventRecord,
+      snapshot: getSnapshot(),
+    });
   });
 
   // Reset store back to clean seeded state

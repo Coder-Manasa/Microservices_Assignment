@@ -21,14 +21,16 @@ export interface MsNotification {
   createdAt: string;
 }
 
+export type MsEventSubject = 'user.created' | 'notification.dispatched' | 'user.deleted';
+
 export interface MsEvent {
   id: string;
-  subject: 'user.created';
-  payload: {
-    id: string;
-    name: string;
-    email: string;
-  };
+  seq?: number;
+  subject: MsEventSubject;
+  producer?: string;
+  consumer?: string;
+  replayedFromId?: string;
+  payload: Record<string, unknown>;
   status: 'delivered' | 'queued' | 'failed';
   latencyMs: number | null;
   publishedAt: string;

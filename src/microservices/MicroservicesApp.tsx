@@ -1002,7 +1002,7 @@ export function MicroservicesApp() {
                   onOpenCreate={() => setCreateOpen(true)}
                 />
               )}
-              {view === 'events' && <EventsView snapshot={snapshot} />}
+              {view === 'events' && <EventsView snapshot={snapshot} onSnapshot={setSnapshot} />}
               {view === 'playground' && <PlaygroundView snapshot={snapshot} />}
             </div>
           )}
