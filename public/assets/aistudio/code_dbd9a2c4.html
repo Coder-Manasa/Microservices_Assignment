@@ -1,0 +1,369 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Autocompanion — Vehicle Health &amp; Diagnostics</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'light-primary': '#0037B0',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1D4ED8',
+        'light-on-primary-container': '#CAD3FF',
+        'light-secondary': '#006A61',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#86F2E4',
+        'light-on-secondary-container': '#006F66',
+        'light-tertiary': '#8E0026',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#BA0035',
+        'light-on-tertiary-container': '#FFC7C9',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F8F9FF',
+        'light-on-background': '#181C21',
+        'light-surface': '#F8F9FF',
+        'light-surface-dim': '#D7DAE2',
+        'light-surface-bright': '#F8F9FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F0F4FB',
+        'light-surface-container': '#EBEEF6',
+        'light-surface-container-high': '#E5E8F0',
+        'light-surface-container-highest': '#DFE2EA',
+        'light-on-surface': '#181C21',
+        'light-surface-variant': '#E0E1F4',
+        'light-on-surface-variant': '#434655',
+        'light-outline': '#747686',
+        'light-outline-variant': '#C4C5D7',
+        'light-inverse-surface': '#2C3137',
+        'light-inverse-on-surface': '#EEF1F9',
+        'light-inverse-primary': '#B7C4FF',
+        'dark-primary': '#B7C4FF',
+        'dark-on-primary': '#002682',
+        'dark-primary-container': '#1D4ED8',
+        'dark-on-primary-container': '#CAD3FF',
+        'dark-secondary': '#6BD8CB',
+        'dark-on-secondary': '#003732',
+        'dark-secondary-container': '#29A195',
+        'dark-on-secondary-container': '#001D1A',
+        'dark-tertiary': '#FFB3B6',
+        'dark-on-tertiary': '#68001A',
+        'dark-tertiary-container': '#BA0035',
+        'dark-on-tertiary-container': '#FFC7C9',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0F1419',
+        'dark-on-background': '#DFE2EA',
+        'dark-surface': '#0F1419',
+        'dark-surface-dim': '#0F1419',
+        'dark-surface-bright': '#353940',
+        'dark-surface-container-lowest': '#0A0F14',
+        'dark-surface-container-low': '#181C21',
+        'dark-surface-container': '#1C2026',
+        'dark-surface-container-high': '#262A30',
+        'dark-surface-container-highest': '#31353B',
+        'dark-on-surface': '#DFE2EA',
+        'dark-surface-variant': '#434655',
+        'dark-on-surface-variant': '#C4C5D7',
+        'dark-outline': '#8E90A0',
+        'dark-outline-variant': '#434655',
+        'dark-inverse-surface': '#DFE2EA',
+        'dark-inverse-on-surface': '#2C3137',
+        'dark-inverse-primary': '#2151DA',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Mulish"', 'sans-serif'],
+        'headline': ['"Mulish"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .bg-cockpit-canvas { background: linear-gradient(135deg, #00110C 0%, #07141A 52%, #130916 100%); color: #C1FAE6; }
+    .bg-cyber-header { background-color: #001711; border-color: #185142; }
+    .bg-cyber-card { background-color: #001E17; border-color: #185142; color: #C1FAE6; }
+    .bg-cyber-surface-low { background-color: #00251C; border-color: #185142; color: #C1FAE6; }
+    .bg-grad-emerald { background: linear-gradient(135deg, #006948 0%, #005137 100%); color: #C8FFE1; }
+    .bg-grad-cyan { background: linear-gradient(135deg, #006780 0%, #004E61 100%); color: #E2F6FF; }
+    .bg-grad-rose { background: linear-gradient(135deg, #B90035 0%, #920028 100%); color: #FFEFEF; }
+    .bg-grad-obsidian { background: linear-gradient(145deg, #001711 0%, #002C22 100%); color: #C1FAE6; border-color: #185142; }
+    .bg-emerald-pill { background-color: #00FEB4; color: #003825; }
+    .bg-emerald-pill:hover { background-color: #45FFBA; }
+    .bg-cyan-pill { background-color: #006780; color: #E2F6FF; }
+    .bg-cyan-pill:hover { background-color: #004E61; }
+    .bg-rose-pill { background-color: #B90035; color: #FFEFEF; }
+    .text-cyber-emerald { color: #00E29F; }
+    .text-cyber-cyan { color: #6CD3F7; }
+    .text-cyber-rose { color: #FF8890; }
+    .text-cyber-muted { color: #7FB6A4; }
+    .card-3d { transition: transform 220ms cubic-bezier(0.2, 0, 0, 1), box-shadow 220ms ease; box-shadow: 0 12px 28px -10px rgba(0, 226, 159, 0.16); }
+    .card-3d:hover { transform: translateY(-3px); box-shadow: 0 18px 36px -10px rgba(0, 226, 159, 0.25); }
+    @keyframes float3d { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-4px); } }
+    .animate-float-3d { animation: float3d 3.6s ease-in-out infinite; }
+  </style>
+</head>
+<body class="bg-cockpit-canvas font-body antialiased min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Shared Top App Bar -->
+    <header class="sticky top-0 z-30 bg-cyber-header border-b">
+      <div class="max-w-[1360px] mx-auto px-page-margin py-gutter-md flex flex-wrap items-center justify-between gap-gutter-lg">
+        <div class="flex items-center gap-gutter-md">
+          <div class="w-9 h-9 rounded-full bg-emerald-pill flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">explore</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-lg text-dark-on-surface leading-none" data-design-text-token="title-lg">Autocompanion</span>
+            <span class="font-body text-body-sm text-cyber-muted" data-design-text-token="body-sm">Smart Mobility Cockpit</span>
+          </div>
+        </div>
+
+        <nav aria-label="Primary sections" class="flex items-center gap-gutter-xs bg-cyber-card p-gutter-xs rounded-full border">
+          <a href="../unified-home-dashboard/UnifiedHomeDashboard.html" class="rounded-full text-cyber-muted hover:bg-cyber-surface-low px-gutter-lg py-gutter-sm font-label text-label-lg transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Unified Hub</span>
+          </a>
+          <a href="../trip-planner/TripPlanner.html" class="rounded-full text-cyber-muted hover:bg-cyber-surface-low px-gutter-lg py-gutter-sm font-label text-label-lg transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Trip Planner</span>
+          </a>
+          <a href="../vehicle-health/VehicleHealth.html" aria-current="page" class="rounded-full bg-emerald-pill px-gutter-lg py-gutter-sm font-label text-label-lg transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Vehicle Health</span>
+          </a>
+          <a href="../driving-mode/DrivingMode.html" class="rounded-full text-cyber-muted hover:bg-cyber-surface-low px-gutter-lg py-gutter-sm font-label text-label-lg transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Driving Mode</span>
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-md">
+          <div class="inline-flex items-center gap-gutter-sm rounded-full bg-cyan-pill px-gutter-md py-gutter-sm">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">directions_car</span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">2025 Polestar 2</span>
+            <span class="font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">64%</span>
+          </div>
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Activate voice assistant" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-cyber-surface-low text-dark-on-surface border transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-secondary">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">mic</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Vehicle Health Workspace -->
+    <main class="flex-1 max-w-[1360px] w-full mx-auto px-page-margin py-gutter-xl flex flex-col gap-gutter-xl">
+
+      <!-- Hero Vehicle Status Card (Cyber Obsidian 3D Digital Twin) -->
+      <section class="card-3d rounded-md bg-grad-obsidian border overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+        <div class="lg:col-span-5 bg-dark-surface">
+          <img src="images/image_1.png" alt="3D isometric 2025 Polestar 2 with glowing holographic telemetry rings" class="w-full h-56 lg:h-full object-cover">
+        </div>
+        <div class="lg:col-span-7 p-gutter-xl flex flex-col justify-between gap-gutter-lg">
+          <div class="flex flex-wrap items-start justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-cyber-emerald uppercase" data-design-text-token="label-sm">OBD-II &amp; 3D Digital Twin · Firmware v4.2.1</span>
+              <h1 class="font-display text-display-lg text-dark-on-surface" data-design-text-token="display-lg">2025 Polestar 2 Dual Motor</h1>
+            </div>
+            <button type="button" id="run-scan-btn" class="inline-flex items-center gap-gutter-sm rounded-full bg-emerald-pill px-gutter-xl py-gutter-md font-label text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">health_and_safety</span>
+              <span data-design-text-token="label-lg">Run Full Scan</span>
+            </button>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-gutter-md">
+            <div class="rounded-md bg-grad-emerald p-gutter-md flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm opacity-90" data-design-text-token="label-sm">Health Score</span>
+              <span class="font-mono text-mono-lg tabular-nums" data-design-text-token="mono-lg">98 / 100</span>
+            </div>
+            <div class="rounded-md bg-cyber-surface-low border p-gutter-md flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-cyber-muted" data-design-text-token="label-sm">Odometer</span>
+              <span class="font-mono text-mono-lg text-dark-on-surface tabular-nums" data-design-text-token="mono-lg">14,380 mi</span>
+            </div>
+            <div class="rounded-md bg-cyber-surface-low border p-gutter-md flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-cyber-muted" data-design-text-token="label-sm">Battery SOH</span>
+              <span class="font-mono text-mono-lg text-cyber-emerald tabular-nums" data-design-text-token="mono-lg">97.4%</span>
+            </div>
+            <div class="rounded-md bg-cyber-surface-low border p-gutter-md flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-cyber-muted" data-design-text-token="label-sm">Active Faults</span>
+              <span class="font-mono text-mono-lg text-cyber-cyan tabular-nums" data-design-text-token="mono-lg">0 DTCs</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Subsystems & Maintenance Split -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+        <!-- Tire & Subsystem Telemetry -->
+        <section class="card-3d lg:col-span-7 rounded-md bg-cyber-card border p-gutter-lg flex flex-col gap-gutter-lg">
+          <header class="flex items-center justify-between">
+            <div>
+              <h2 class="font-headline text-headline-md text-dark-on-surface" data-design-text-token="headline-md">Subsystem Diagnostics</h2>
+              <p class="font-body text-body-sm text-cyber-muted" data-design-text-token="body-sm">Live wheel pressure, thermal loop, and brake wear</p>
+            </div>
+            <span class="rounded-full bg-emerald-pill px-gutter-md py-gutter-xs font-label text-label-sm" data-design-text-token="label-sm">All Nominal</span>
+          </header>
+
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-gutter-md">
+            <div class="rounded-md bg-cyber-surface-low border p-gutter-md flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-cyber-muted" data-design-text-token="label-sm">Front Left</span>
+              <span class="font-mono text-mono-lg text-dark-on-surface tabular-nums" data-design-text-token="mono-lg">36 PSI</span>
+              <span class="font-mono text-mono-sm text-cyber-emerald" data-design-text-token="mono-sm">71°F · OK</span>
+            </div>
+            <div class="rounded-md bg-cyber-surface-low border p-gutter-md flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-cyber-muted" data-design-text-token="label-sm">Front Right</span>
+              <span class="font-mono text-mono-lg text-dark-on-surface tabular-nums" data-design-text-token="mono-lg">36 PSI</span>
+              <span class="font-mono text-mono-sm text-cyber-emerald" data-design-text-token="mono-sm">72°F · OK</span>
+            </div>
+            <div class="rounded-md bg-cyber-surface-low border p-gutter-md flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-cyber-muted" data-design-text-token="label-sm">Rear Left</span>
+              <span class="font-mono text-mono-lg text-dark-on-surface tabular-nums" data-design-text-token="mono-lg">36 PSI</span>
+              <span class="font-mono text-mono-sm text-cyber-emerald" data-design-text-token="mono-sm">70°F · OK</span>
+            </div>
+            <div class="rounded-md bg-cyber-surface-low border p-gutter-md flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-cyber-muted" data-design-text-token="label-sm">Rear Right</span>
+              <span class="font-mono text-mono-lg text-dark-on-surface tabular-nums" data-design-text-token="mono-lg">35 PSI</span>
+              <span class="font-mono text-mono-sm text-cyber-emerald" data-design-text-token="mono-sm">70°F · OK</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+            <div class="rounded-md bg-grad-emerald p-gutter-md flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <div>
+                  <p class="font-title text-title-md" data-design-text-token="title-md">Brake Pad Life</p>
+                  <p class="font-body text-body-sm opacity-90" data-design-text-token="body-sm">Regen braking preserves pads</p>
+                </div>
+                <span class="font-mono text-mono-lg tabular-nums" data-design-text-token="mono-lg">82%</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-dark-surface-container-low overflow-hidden">
+                <div class="w-4/5 h-full rounded-full bg-emerald-pill"></div>
+              </div>
+            </div>
+            <div class="rounded-md bg-grad-cyan p-gutter-md flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <div>
+                  <p class="font-title text-title-md" data-design-text-token="title-md">12V Auxiliary Battery</p>
+                  <p class="font-body text-body-sm opacity-90" data-design-text-token="body-sm">Steady state voltage</p>
+                </div>
+                <span class="font-mono text-mono-lg tabular-nums" data-design-text-token="mono-lg">13.4 V</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-dark-surface-container-low overflow-hidden">
+                <div class="w-11/12 h-full rounded-full bg-emerald-pill"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Maintenance Schedule -->
+        <aside class="card-3d lg:col-span-5 rounded-md bg-cyber-card border p-gutter-lg flex flex-col gap-gutter-md">
+          <h2 class="font-headline text-headline-md text-dark-on-surface" data-design-text-token="headline-md">Maintenance Advisories</h2>
+          <div class="rounded-md bg-grad-rose p-gutter-md flex items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">build</span>
+              <div>
+                <p class="font-title text-title-md" data-design-text-token="title-md">Cabin Air Filter</p>
+                <p class="font-body text-body-sm opacity-90" data-design-text-token="body-sm">Due in 620 mi · Austin Service Center</p>
+              </div>
+            </div>
+            <button type="button" class="rounded-full bg-light-surface-container-lowest text-light-tertiary px-gutter-md py-gutter-xs font-label text-label-sm hover:bg-light-surface-variant transition-colors duration-state-change">
+              <span data-design-text-token="label-sm">Book</span>
+            </button>
+          </div>
+          <div class="rounded-md bg-cyber-surface-low border p-gutter-md flex items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-lg text-cyber-emerald" aria-hidden="true">tire_repair</span>
+              <div>
+                <p class="font-title text-title-md text-dark-on-surface" data-design-text-token="title-md">Tire Rotation</p>
+                <p class="font-body text-body-sm text-cyber-muted" data-design-text-token="body-sm">Due in 2,120 mi · On schedule</p>
+              </div>
+            </div>
+            <span class="rounded-full bg-cyber-card border px-gutter-md py-gutter-xs font-mono text-mono-sm text-dark-on-surface" data-design-text-token="mono-sm">16,500 mi</span>
+          </div>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    document.getElementById('run-scan-btn').addEventListener('click', function () {
+      this.querySelector('[data-design-text-token]').textContent = 'Scan Complete · 0 Faults';
+    });
+  </script>
+
+
+</body></html>

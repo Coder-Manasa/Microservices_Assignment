@@ -1,0 +1,196 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user profile and default vehicle/currency preferences stored privately per user.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "photoURL": { "type": "string", "maxLength": 600 },
+        "defaultVehicle": {
+          "type": "string",
+          "enum": ["EV", "Hybrid", "Petrol/Diesel", "Motorcycle", "Transit/Flight"]
+        },
+        "defaultCurrency": {
+          "type": "string",
+          "enum": ["USD", "EUR", "GBP", "INR", "AUD", "CAD"]
+        },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "email", "defaultVehicle", "defaultCurrency", "createdAt", "updatedAt"]
+    },
+    "Trip": {
+      "title": "Trip",
+      "description": "AI-generated road trip itinerary, route metrics, budget summary, and interactive document/packing checklist.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "origin": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "destination": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "startDate": { "type": "string", "maxLength": 20 },
+        "days": { "type": "number" },
+        "travelers": { "type": "number" },
+        "vehicleMode": {
+          "type": "string",
+          "enum": ["EV", "Hybrid", "Petrol/Diesel", "Motorcycle", "Transit/Flight"]
+        },
+        "budgetTier": { "type": "string", "enum": ["Budget", "Moderate", "Comfort", "Luxury"] },
+        "currency": { "type": "string", "enum": ["USD", "EUR", "GBP", "INR", "AUD", "CAD"] },
+        "status": { "type": "string", "enum": ["upcoming", "completed"] },
+        "summary": { "type": "string", "maxLength": 1000 },
+        "totalDistance": { "type": "string", "maxLength": 60 },
+        "estimatedDuration": { "type": "string", "maxLength": 60 },
+        "estimatedBudget": { "type": "number" },
+        "budgetBreakdown": { "type": "object" },
+        "itineraryDays": { "type": "array" },
+        "checklist": { "type": "array" },
+        "safetyTips": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "title",
+        "origin",
+        "destination",
+        "days",
+        "travelers",
+        "vehicleMode",
+        "budgetTier",
+        "currency",
+        "status",
+        "summary",
+        "totalDistance",
+        "estimatedDuration",
+        "estimatedBudget",
+        "itineraryDays",
+        "checklist",
+        "safetyTips",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "TravelDocument": {
+      "title": "TravelDocument",
+      "description": "Vehicle or travel document metadata record with expiry tracking and extracted highlights.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "category": {
+          "type": "string",
+          "enum": ["Vehicle", "Personal ID", "Insurance", "Travel Booking", "Other"]
+        },
+        "docNumber": { "type": "string", "maxLength": 80 },
+        "holderName": { "type": "string", "maxLength": 120 },
+        "issuer": { "type": "string", "maxLength": 120 },
+        "issueDate": { "type": "string", "maxLength": 20 },
+        "expiryDate": { "type": "string", "maxLength": 20 },
+        "notes": { "type": "string", "maxLength": 1000 },
+        "keyDetails": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "title",
+        "category",
+        "docNumber",
+        "holderName",
+        "issuer",
+        "issueDate",
+        "expiryDate",
+        "notes",
+        "keyDetails",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "VehicleService": {
+      "title": "VehicleService",
+      "description": "Vehicle service and maintenance log entry with due/expiry date tracking for automated reminders.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "vehicleName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "serviceName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "serviceDate": { "type": "string", "maxLength": 20 },
+        "expiryDate": { "type": "string", "maxLength": 20 },
+        "odometerKm": { "type": "number" },
+        "cost": { "type": "number" },
+        "notes": { "type": "string", "maxLength": 600 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "vehicleName",
+        "serviceName",
+        "serviceDate",
+        "expiryDate",
+        "odometerKm",
+        "cost",
+        "notes",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SavedMap": {
+      "title": "SavedMap",
+      "description": "Downloaded offline map route pack metadata including waypoints, distance, and route guidance notes.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "origin": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "destination": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "distanceText": { "type": "string", "maxLength": 60 },
+        "durationText": { "type": "string", "maxLength": 60 },
+        "waypoints": { "type": "array" },
+        "routeNotes": { "type": "string", "maxLength": 1500 },
+        "sourceTripId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "title",
+        "origin",
+        "destination",
+        "distanceText",
+        "durationText",
+        "waypoints",
+        "routeNotes",
+        "sourceTripId",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profile and travel preferences keyed by Firebase Auth UID."
+    },
+    "/trips/{tripId}": {
+      "schema": { "$ref": "#/entities/Trip" },
+      "description": "Saved trip itineraries and checklists owned by the authenticated user."
+    },
+    "/documents/{docId}": {
+      "schema": { "$ref": "#/entities/TravelDocument" },
+      "description": "Saved vehicle and travel document metadata owned by the authenticated user."
+    },
+    "/services/{serviceId}": {
+      "schema": { "$ref": "#/entities/VehicleService" },
+      "description": "Vehicle service and maintenance records owned by the authenticated user."
+    },
+    "/savedMaps/{mapId}": {
+      "schema": { "$ref": "#/entities/SavedMap" },
+      "description": "Downloaded offline maps and optimized route packs owned by the authenticated user."
+    }
+  }
+}

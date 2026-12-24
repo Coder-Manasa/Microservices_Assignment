@@ -1,0 +1,6 @@
+{
+  "name": "AutoCompanion",
+  "description": "AI-Powered Trip Planner & Smart Document Manager for road trips, day-by-day itineraries, vehicle compliance, and expiry alerts.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
