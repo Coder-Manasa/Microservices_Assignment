@@ -361,24 +361,9 @@ function AutoCompanionApp() {
 }
 
 export default function App() {
-  const [workspaceMode, setWorkspaceMode] = useState<'microservices' | 'autocompanion'>('microservices');
-
   return (
     <ErrorBoundary>
-      {workspaceMode === 'microservices' ? (
-        <MicroservicesApp onOpenAutoCompanion={() => setWorkspaceMode('autocompanion')} />
-      ) : (
-        <div className="relative">
-          <AutoCompanionApp />
-          <button
-            type="button"
-            onClick={() => setWorkspaceMode('microservices')}
-            className="fixed bottom-4 right-4 z-50 px-3.5 py-2 text-xs font-medium text-slate-100 bg-slate-900/95 border border-slate-700 rounded-lg hover:bg-slate-800 transition-colors cursor-pointer"
-          >
-            Back to Microservices Console
-          </button>
-        </div>
-      )}
+      <MicroservicesApp />
     </ErrorBoundary>
   );
 }

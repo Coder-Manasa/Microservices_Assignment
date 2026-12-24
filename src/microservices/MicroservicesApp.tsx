@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import {
   Activity,
-  ArrowLeftRight,
   ArrowRight,
   Database,
   LayoutGrid,
@@ -21,10 +20,6 @@ import { API_BASE_URL, apiUrl } from '../lib/api';
 import { msApi } from './api';
 import type { MsFlowPulse, MsSnapshot, MsView } from './types';
 
-interface Props {
-  onOpenAutoCompanion: () => void;
-}
-
 const HERO_IMAGE = '/src/assets/images/microservices_hero_visual_1798128989570.jpg';
 
 const NAV_ITEMS: Array<{ id: MsView; label: string; icon: typeof LayoutGrid }> = [
@@ -43,7 +38,7 @@ const VIEW_LABELS: Record<MsView, string> = {
   playground: 'API Playground',
 };
 
-export function MicroservicesApp({ onOpenAutoCompanion }: Props) {
+export function MicroservicesApp() {
   const [view, setView] = useState<MsView>('overview');
   const [snapshot, setSnapshot] = useState<MsSnapshot | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
@@ -234,7 +229,7 @@ export function MicroservicesApp({ onOpenAutoCompanion }: Props) {
         })}
       </nav>
 
-      <div className="p-3.5 border-t border-slate-800/80 space-y-1.5">
+      <div className="p-3.5 border-t border-slate-800/80">
         <button
           type="button"
           onClick={handleReset}
@@ -242,14 +237,6 @@ export function MicroservicesApp({ onOpenAutoCompanion }: Props) {
         >
           <RotateCcw className="w-3.5 h-3.5" />
           Reset Demo Data
-        </button>
-        <button
-          type="button"
-          onClick={onOpenAutoCompanion}
-          className="w-full flex items-center gap-2.5 px-3 py-2 text-xs font-medium text-slate-400 hover:text-slate-100 hover:bg-slate-800/60 rounded-lg transition-colors cursor-pointer"
-        >
-          <ArrowLeftRight className="w-3.5 h-3.5" />
-          Switch to AutoCompanion
         </button>
       </div>
     </div>
