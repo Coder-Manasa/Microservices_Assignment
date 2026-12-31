@@ -1,6 +1,7 @@
 # EventFlow & AutoCompanion
 
-**Live Demo:** [https://microservices-assignment.vercel.app/](https://microservices-assignment.vercel.app/) · **Backend API (Render):** [https://microservices-assignment.onrender.com](https://microservices-assignment.onrender.com)
+**Live Demo:** [https://microservices-assignment.vercel.app/](https://microservices-assignment.vercel.app/) ·
+**Backend API (Render):** [https://microservices-assignment.onrender.com](https://microservices-assignment.onrender.com)
 
 A full-stack project featuring **EventFlow** (the active standalone app) alongside the **AutoCompanion** modules inside one React + Express TypeScript repository:
 
