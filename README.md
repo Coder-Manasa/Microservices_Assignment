@@ -1,6 +1,6 @@
 # EventFlow & AutoCompanion
 
-**Live Demo:** [https://microservices-assignment.vercel.app/](https://microservices-assignment.vercel.app/) ·
+**Live Demo:** [https://microservices-assignment.vercel.app/](https://microservices-assignment.vercel.app/) 
 
 **Backend API (Render):** [https://microservices-assignment.onrender.com](https://microservices-assignment.onrender.com)
 
